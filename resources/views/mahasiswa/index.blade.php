@@ -4,6 +4,9 @@
 
 @section('content')
     <h1>Daftar Mahasiswa</h1>
+    <p><a href="/mahasiswa/tambah">+ Tambah mahasiswa</a> &middot;
+        <a href="/cek-nim">Cek NIM</a>
+    </p>
 
     <form class="cari" method="GET" action="/mahasiswa">
         <input type="text" name="q" value="{{ $q }}" placeholder="Cari nama...">
@@ -30,6 +33,7 @@
                 <th>Prodi</th>
                 <th>Matkul</th>
                 <th>Rata-rata</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -40,10 +44,18 @@
                     <td>{{ $m->prodi->nama }}</td>
                     <td>{{ $m->mata_kuliah_count }}</td>
                     <td>{{ number_format($m->rata_nilai, 1) }}</td>
+                    <td class="aksi">
+                        <a href="/mahasiswa/{{ $m->nim }}/ubah">Ubah</a>
+                        <form method="POST" action="/mahasiswa/{{ $m->nim }}" data-tanya="Hapus {{ $m->nama }}?" onsubmit="return confirm(this.dataset.tanya)">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="hapus">Hapus</button>
+                        </form>
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">Tidak ada mahasiswa yang cocok.</td>
+                    <td colspan="6">Tidak ada mahasiswa yang cocok.</td>
                 </tr>
             @endforelse
         </tbody>

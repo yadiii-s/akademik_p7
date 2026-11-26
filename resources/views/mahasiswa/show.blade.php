@@ -4,6 +4,7 @@
 
 @section('content')
     <h1>{{ $mahasiswa->nama }}</h1>
+    <p><a href="/mahasiswa/{{ $mahasiswa->nim }}/ubah">Ubah data</a> &middot; <a href="/mahasiswa">Kembali ke daftar</a></p>
 
     <dl>
         <dt>NIM</dt>

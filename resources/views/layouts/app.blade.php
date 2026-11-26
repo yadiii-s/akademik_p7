@@ -12,6 +12,10 @@
     <body>
         @include('partials.navbar')
         <main class="container">
+            @session('sukses')
+                <x-alert tipe="sukses">{{ $value }}</x-alert>
+            @endsession
+
             @yield('content')
         </main>
         @include('partials.footer', ['tahun' => 2026])
